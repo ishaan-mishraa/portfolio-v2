@@ -274,6 +274,33 @@ export const PROJECTS: Project[] = [
     links: [{ label: "GitHub", href: "https://github.com/ishaan-mishraa/hybrid-deepfake-detection" }],
   },
   {
+    id: "ouroboros",
+    title: "Ouroboros",
+    kind: "Product",
+    year: "2026",
+    description:
+      "Finds where governments contradict each other, and themselves, using claims from 15 news feeds. Each conflict is a line inside a snake eating its own tail, and you can check any statement against the record.",
+    bullets: [
+      {
+        id: "ouroboros-pipeline",
+        text: "Built an LLM pipeline that turns articles from 15 international news feeds into structured claims and detects where governments contradict each other or themselves.",
+        tags: ["llm", "ai", "data-engineering", "typescript"],
+      },
+      {
+        id: "ouroboros-search",
+        text: "Used pgvector similarity search to find related claims and a two-pass LLM check to confirm conflicts, with quotes verified against the source.",
+        tags: ["llm", "ai", "vector-search", "postgresql", "supabase"],
+      },
+    ],
+    stack: ["Next.js", "TypeScript", "Gemini API", "Supabase (pgvector)"],
+    tags: ["llm", "ai", "vector-search", "nextjs", "react", "typescript", "supabase", "postgresql", "data-engineering", "backend", "frontend"],
+    links: [
+      { label: "GitHub", href: "https://github.com/ishaan-mishraa/project-ouroboros" },
+      { label: "Live", href: "https://ouroboros.ishaanm.dev" },
+    ],
+    resumeDefault: false,
+  },
+  {
     id: "cricmarket",
     title: "CricMarket",
     kind: "Product",
