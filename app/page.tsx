@@ -7,6 +7,7 @@ import { SpotlightCard } from "@/components/spotlight-card";
 import { SectionHeading } from "@/components/section-heading";
 import {
   ACHIEVEMENTS,
+  CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
   PROFILE,
@@ -229,6 +230,30 @@ export default function Home() {
                       {e.school} · {e.period}
                     </p>
                     <p className="mt-2 text-sm text-slate-300">{e.detail}</p>
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+            <div>
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-slate-500">Certification</p>
+              {CERTIFICATIONS.map((c) => (
+                <SpotlightCard key={c.id}>
+                  <div className="flex items-start justify-between gap-4 p-5">
+                    <div>
+                      <h3 className="text-base font-semibold text-slate-100">{c.name}</h3>
+                      <p className="mt-0.5 text-sm text-slate-400">
+                        {c.issuer} · {c.date}
+                      </p>
+                    </div>
+                    <a
+                      href={c.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Verify ${c.name} on ${c.link.label}`}
+                      className="flex shrink-0 items-center gap-1 text-xs text-sky-400 hover:underline"
+                    >
+                      Verify <ArrowUpRight className="h-3 w-3" />
+                    </a>
                   </div>
                 </SpotlightCard>
               ))}
