@@ -76,6 +76,17 @@ function SectionBody({ s, f, sec }: { s: S; f: number; sec: ResolvedSection }) {
           <Text style={s.bold}>{g.label}</Text>: {g.names.join(", ")}
         </Text>
       ));
+    case "certifications":
+      return sec.items.map((c) => (
+        <View key={c.id} style={[s.row, { paddingLeft: f }]}>
+          <Text style={{ fontSize: f * 0.95 }}>
+            <Text style={[s.bold, { fontSize: f }]}>{c.name}</Text>
+            {"  |  "}{c.issuer}{"  |  "}
+            <Link style={s.link} src={c.link.href}>{c.link.label}</Link>
+          </Text>
+          <Text>{c.date}</Text>
+        </View>
+      ));
     case "experience":
     case "volunteer":
       return sec.items.map(({ role, bullets }) => (
@@ -89,7 +100,7 @@ function SectionBody({ s, f, sec }: { s: S; f: number; sec: ResolvedSection }) {
         <View key={p.id} style={s.block} wrap={false}>
           <View style={s.row}>
             <Text style={{ flex: 1, fontSize: f * 0.95 }}>
-              <Text style={[s.bold, { fontSize: f }]}>{p.title}</Text>
+              <Text style={[s.bold, { fontSize: f }]}>{p.resumeTitle ?? p.title}</Text>
               {"  |  "}
               <Text style={s.italic}>{p.stack.join(", ")}</Text>
               {p.links.map((l) => (

@@ -36,6 +36,8 @@ export type Project = {
   stack: string[];
   tags: string[];
   links: LinkItem[];
+  resumeTitle?: string; // if the resume should call it something else
+  resumeOrder: number; // print order on the resume; the website uses the order of this file
   onResume?: boolean; // false = website only (publications have their own resume section)
   resumeDefault?: boolean;
 };
@@ -103,16 +105,26 @@ export const SKILLS: SkillGroup[] = [
     ],
   },
   {
+    id: "ai",
+    label: "AI Engineering",
+    items: [
+      { id: "gemini", name: "Gemini API", tags: ["llm", "ai"] },
+      { id: "structured-extraction", name: "LLM structured extraction", tags: ["llm", "ai"] },
+      { id: "embeddings", name: "Embeddings", tags: ["vector-search", "llm", "ai"] },
+      { id: "pgvector", name: "pgvector", tags: ["vector-search", "postgresql"] },
+    ],
+  },
+  {
     id: "aws",
     label: "Cloud (AWS)",
     items: [
-      { id: "s3", name: "S3", tags: ["s3", "aws", "cloud"] },
-      { id: "lambda", name: "Lambda", tags: ["lambda", "aws", "serverless", "cloud"] },
       { id: "step-functions", name: "Step Functions", tags: ["step-functions", "aws", "orchestration", "serverless"] },
-      { id: "glue", name: "Glue", tags: ["glue", "aws", "etl", "data-engineering"] },
-      { id: "eventbridge", name: "EventBridge", tags: ["eventbridge", "aws", "event-driven"] },
-      { id: "athena", name: "Athena", tags: ["athena", "aws", "sql", "data-quality"] },
+      { id: "s3", name: "S3", tags: ["s3", "aws", "cloud"] },
       { id: "dynamodb", name: "DynamoDB", tags: ["dynamodb", "aws", "nosql", "metadata"] },
+      { id: "athena", name: "Athena", tags: ["athena", "aws", "sql", "data-quality"] },
+      { id: "glue", name: "Glue", tags: ["glue", "aws", "etl", "data-engineering"] },
+      { id: "lambda", name: "Lambda", tags: ["lambda", "aws", "serverless", "cloud"] },
+      { id: "eventbridge", name: "EventBridge", tags: ["eventbridge", "aws", "event-driven"] },
       { id: "iam", name: "IAM", tags: ["iam", "aws", "security"] },
     ],
   },
@@ -143,7 +155,7 @@ export const SKILLS: SkillGroup[] = [
   },
   {
     id: "ml",
-    label: "AI/ML",
+    label: "Machine Learning",
     items: [
       { id: "pytorch", name: "PyTorch", tags: ["pytorch", "deep-learning", "ml"] },
       { id: "cnns", name: "CNNs", tags: ["computer-vision", "deep-learning"] },
@@ -157,6 +169,7 @@ export const SKILLS: SkillGroup[] = [
     id: "tools",
     label: "Tools & DevOps",
     items: [
+      { id: "claude-code", name: "Claude Code", tags: ["ai", "llm"] },
       { id: "git", name: "Git", tags: ["git"] },
       { id: "github-actions", name: "GitHub Actions", tags: ["ci-cd", "git"] },
       { id: "jenkins", name: "Jenkins", tags: ["jenkins", "ci-cd"] },
@@ -200,12 +213,12 @@ export const EXPERIENCE: Role[] = [
       },
       {
         id: "tcs-ops",
-        text: "Schedule and monitor production batch jobs with BMC Control-M; deploy through Jenkins CI/CD; resolve incidents via BMC Helix and Jira.",
+        text: "Schedule and monitor batch jobs with BMC Control-M; deploy through Jenkins CI/CD; handle incidents in BMC Helix and Jira.",
         tags: ["control-m", "scheduling", "jenkins", "ci-cd", "jira", "itsm", "production-support", "agile"],
       },
       {
         id: "tcs-ilp",
-        text: "Completed TCS's Initial Learning Program in Java Full Stack (Spring Boot, Angular, SQL); built a role-based banking app as the capstone.",
+        text: "Completed TCS's Initial Learning Program in Java Full Stack (Spring Boot, Angular, SQL); built a role-based banking app.",
         tags: ["java", "spring", "angular", "sql", "backend"],
         pinLast: true,
       },
@@ -252,6 +265,7 @@ export const EXPERIENCE: Role[] = [
 export const PROJECTS: Project[] = [
   {
     id: "deepfake",
+    resumeOrder: 3,
     title: "Hybrid Deepfake Detection",
     kind: "Research",
     year: "2025",
@@ -265,7 +279,7 @@ export const PROJECTS: Project[] = [
       },
       {
         id: "deepfake-results",
-        text: "Achieved a peak test accuracy of 93.47% and an F1 score of 93.01% with a ConvNeXt-Swin hybrid, outperforming standalone architectures.",
+        text: "Achieved a peak test accuracy of 93.47% and an F1 score of 93.01% with a ConvNeXt-Swin hybrid, beating standalone models.",
         tags: ["deep-learning", "ml", "research"],
       },
     ],
@@ -275,6 +289,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "ouroboros",
+    resumeOrder: 1,
+    resumeTitle: "Project Ouroboros",
     title: "Ouroboros",
     kind: "Product",
     year: "2026",
@@ -298,10 +314,10 @@ export const PROJECTS: Project[] = [
       { label: "GitHub", href: "https://github.com/ishaan-mishraa/project-ouroboros" },
       { label: "Live", href: "https://ouroboros.ishaanm.dev" },
     ],
-    resumeDefault: false,
   },
   {
     id: "cricmarket",
+    resumeOrder: 2,
     title: "CricMarket",
     kind: "Product",
     year: "2026",
@@ -312,6 +328,11 @@ export const PROJECTS: Project[] = [
         id: "cricmarket-platform",
         text: "Built a monorepo platform tracking IPL auction prices, team purses and player stats, with a Next.js front end and a Hono edge API on Cloudflare Workers.",
         tags: ["nextjs", "react", "typescript", "cloudflare", "serverless", "backend", "frontend"],
+      },
+      {
+        id: "cricmarket-ai",
+        text: "Integrated the Gemini API to turn player statistics into structured scouting reports (strengths, weaknesses, verdict).",
+        tags: ["llm", "ai", "backend"],
       },
       {
         id: "cricmarket-ingestion",
@@ -328,6 +349,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "bank",
+    resumeOrder: 5,
+    resumeDefault: false,
     title: "Bank Management System with Guardian Approval",
     kind: "Full-stack",
     year: "2026",
@@ -351,6 +374,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "leavewise",
+    resumeOrder: 4,
     title: "Leavewise",
     kind: "Full-stack",
     year: "2026",
@@ -371,10 +395,10 @@ export const PROJECTS: Project[] = [
     stack: ["Angular", "Spring Boot", "PostgreSQL", "Docker"],
     tags: ["java", "spring", "angular", "postgresql", "sql", "docker", "backend", "frontend", "security", "rest"],
     links: [{ label: "GitHub", href: "https://github.com/ishaan-mishraa/leavewise" }],
-    resumeDefault: false,
   },
   {
     id: "btd",
+    resumeOrder: 6,
     title: "Brain Tumor Detection from MRI",
     kind: "Publication",
     year: "2026",
@@ -407,10 +431,21 @@ export const PUBLICATIONS = [
       },
       {
         id: "btd-benchmark",
-        text: "Benchmarked VGG19, ResNet50, DenseNet121, ConvNeXt-Tiny and EfficientNet-B0 with transfer learning; modern CNNs (ConvNeXt, EfficientNet) performed best.",
+        text: "Benchmarked VGG19, ResNet50, DenseNet121, ConvNeXt-Tiny and EfficientNet-B0 with transfer learning; ConvNeXt and EfficientNet did best.",
         tags: ["deep-learning", "computer-vision", "pytorch"],
       },
     ] as Bullet[],
+  },
+];
+
+export const CERTIFICATIONS = [
+  {
+    id: "claude-developer",
+    name: "Claude Certified Developer – Foundations",
+    issuer: "Anthropic",
+    date: "Nov 2026",
+    link: { label: "Credly", href: "https://www.credly.com/badges/5fa32f7b-651e-4b1c-b80c-8416decf56e0" },
+    tags: ["llm", "ai"],
   },
 ];
 
