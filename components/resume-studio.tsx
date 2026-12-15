@@ -15,7 +15,8 @@ import {
 import { arrangeForJd } from "@/lib/tailor";
 import { logout } from "@/app/studio/actions";
 
-const STORAGE_KEY = "resume-studio-layout-v1";
+const STORAGE_KEY = "resume-studio-layout-v2";
+const EARLIER_KEY = "resume-studio-layout-v1"; // layouts from before the December 2026 resume; read, never overwritten
 
 type Meta = { pages: number; fontSize: number; fits: boolean };
 
@@ -38,6 +39,7 @@ export function ResumeStudio() {
   const cat = useMemo(() => catalog(), []);
   const [config, setConfig] = useState<ResumeConfig>(defaultConfig);
   const [restored, setRestored] = useState(false);
+  const [hasEarlier, setHasEarlier] = useState(false);
   const [jd, setJd] = useState("");
   const [matched, setMatched] = useState<string[] | null>(null);
   const [company, setCompany] = useState("");
@@ -53,6 +55,7 @@ export function ResumeStudio() {
       const saved = localStorage.getItem(STORAGE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from browser storage after hydration
       if (saved) setConfig(normalizeConfig(JSON.parse(saved)));
+      setHasEarlier(localStorage.getItem(EARLIER_KEY) !== null);
     } catch {
       /* ignore corrupt storage */
     }
@@ -119,6 +122,16 @@ export function ResumeStudio() {
     setMatched(null);
   }
 
+  function openEarlier() {
+    if (!window.confirm("Open your earlier layout? It replaces the current one. Items added since then start unticked.")) return;
+    try {
+      setConfig(normalizeConfig(JSON.parse(localStorage.getItem(EARLIER_KEY) ?? "")));
+      setMatched(null);
+    } catch {
+      setError("Your earlier layout could not be read.");
+    }
+  }
+
   const fitNote = !meta
     ? null
     : !meta.fits
@@ -176,6 +189,11 @@ export function ResumeStudio() {
               <Download className="h-4 w-4" /> Download PDF
             </button>
           </div>
+          {hasEarlier && (
+            <button type="button" onClick={openEarlier} className="mt-3 text-xs text-slate-400 underline underline-offset-2 hover:text-slate-200">
+              Open my earlier layout
+            </button>
+          )}
         </Panel>
 
         <Panel title="Page">

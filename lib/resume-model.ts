@@ -1,5 +1,6 @@
 import {
   ACHIEVEMENTS,
+  CERTIFICATIONS,
   CONTACTS,
   EDUCATION,
   EXPERIENCE,
@@ -17,7 +18,7 @@ import {
 // a layout (ResumeConfig) says what is ticked and in what order.
 // ---------------------------------------------------------------------------
 
-export type SectionId = "education" | "skills" | "experience" | "projects" | "publications" | "volunteer" | "achievements";
+export type SectionId = "education" | "skills" | "certifications" | "experience" | "projects" | "publications" | "volunteer" | "achievements";
 
 export type Node = { id: string; on: boolean; children?: Node[] };
 
@@ -33,6 +34,7 @@ export type CatalogNode = { id: string; label: string; tags: string[]; on: boole
 export const SECTION_TITLES: Record<SectionId, string> = {
   education: "Education",
   skills: "Technical Skills",
+  certifications: "Certifications",
   experience: "Experience",
   projects: "Projects",
   publications: "Publications",
@@ -57,7 +59,7 @@ const roleNode = (r: Role): CatalogNode => ({
 
 const projectNode = (p: Project): CatalogNode => ({
   id: p.id,
-  label: p.title,
+  label: p.resumeTitle ?? p.title,
   tags: p.tags,
   on: p.resumeDefault ?? true,
   children: bulletNodes(p.bullets),
@@ -82,8 +84,15 @@ export function catalog(): { contacts: CatalogNode[]; sections: CatalogNode[] } 
           children: g.items.map((i) => ({ id: i.id, label: i.name, tags: i.tags, on: i.resumeDefault ?? true })),
         })),
       },
+      {
+        id: "certifications",
+        label: SECTION_TITLES.certifications,
+        tags: [],
+        on: true,
+        children: CERTIFICATIONS.map((c) => ({ id: c.id, label: `${c.name} · ${c.issuer}`, tags: c.tags, on: true })),
+      },
       { id: "experience", label: SECTION_TITLES.experience, tags: [], on: true, children: EXPERIENCE.filter((r) => r.category === "work").map(roleNode) },
-      { id: "projects", label: SECTION_TITLES.projects, tags: [], on: true, children: PROJECTS.filter((p) => p.onResume !== false).map(projectNode) },
+      { id: "projects", label: SECTION_TITLES.projects, tags: [], on: true, children: PROJECTS.filter((p) => p.onResume !== false).sort((a, b) => a.resumeOrder - b.resumeOrder).map(projectNode) },
       {
         id: "publications",
         label: SECTION_TITLES.publications,
@@ -91,12 +100,12 @@ export function catalog(): { contacts: CatalogNode[]; sections: CatalogNode[] } 
         on: true,
         children: PUBLICATIONS.map((p) => ({ id: p.id, label: p.title, tags: p.tags, on: true, children: bulletNodes(p.bullets) })),
       },
-      { id: "volunteer", label: SECTION_TITLES.volunteer, tags: [], on: true, children: EXPERIENCE.filter((r) => r.category === "volunteer").map(roleNode) },
+      { id: "volunteer", label: SECTION_TITLES.volunteer, tags: [], on: false, children: EXPERIENCE.filter((r) => r.category === "volunteer").map(roleNode) },
       {
         id: "achievements",
         label: SECTION_TITLES.achievements,
         tags: [],
-        on: true,
+        on: false,
         children: ACHIEVEMENTS.map((a) => ({ id: a.id, label: `${a.lead}: ${a.text}`, tags: a.tags, on: true })),
       },
     ],
@@ -156,6 +165,7 @@ export function normalizeConfig(input: unknown): ResumeConfig {
 export type ResolvedSection =
   | { kind: "education"; title: string; items: (typeof EDUCATION)[number][] }
   | { kind: "skills"; title: string; items: { label: string; names: string[] }[] }
+  | { kind: "certifications"; title: string; items: (typeof CERTIFICATIONS)[number][] }
   | { kind: "experience" | "volunteer"; title: string; items: { role: Role; bullets: string[] }[] }
   | { kind: "projects"; title: string; items: { project: Project; bullets: string[] }[] }
   | { kind: "publications"; title: string; items: { pub: (typeof PUBLICATIONS)[number]; bullets: string[] }[] }
@@ -224,6 +234,8 @@ export function resolveResume(config: ResumeConfig): ResolvedResume {
           .filter((p) => p !== undefined)
           .map((pub) => ({ pub, bullets: pickBullets(kids.find((k) => k.id === pub.id)?.children, pub.bullets) })),
       };
+    } else if (id === "certifications") {
+      section = { kind: id, title, items: kids.map((n) => CERTIFICATIONS.find((c) => c.id === n.id)).filter((c) => c !== undefined) };
     } else if (id === "achievements") {
       section = { kind: id, title, items: kids.map((n) => ACHIEVEMENTS.find((a) => a.id === n.id)).filter((a) => a !== undefined) };
     }

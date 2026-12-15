@@ -40,6 +40,15 @@ function Body({ sec }: { sec: ResolvedSection }) {
           <span className="font-bold">{g.label}</span>: {g.names.join(", ")}
         </p>
       ));
+    case "certifications":
+      return sec.items.map((c) => (
+        <div key={c.id} className="flex justify-between gap-4 pl-3">
+          <p>
+            <span className="font-bold">{c.name}</span> | {c.issuer} | <a className="underline" href={c.link.href}>{c.link.label}</a>
+          </p>
+          <p className="shrink-0">{c.date}</p>
+        </div>
+      ));
     case "experience":
     case "volunteer":
       return sec.items.map(({ role, bullets }) => (
@@ -53,7 +62,7 @@ function Body({ sec }: { sec: ResolvedSection }) {
         <div key={p.id} className="mb-2 pl-3">
           <div className="flex justify-between gap-4">
             <p>
-              <span className="font-bold">{p.title}</span> | <em>{p.stack.join(", ")}</em>
+              <span className="font-bold">{p.resumeTitle ?? p.title}</span> | <em>{p.stack.join(", ")}</em>
               {p.links.map((l) => (
                 <span key={l.href}> | <a className="underline" href={l.href}>{l.label}</a></span>
               ))}
